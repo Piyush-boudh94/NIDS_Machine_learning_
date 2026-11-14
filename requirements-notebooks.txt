@@ -1,0 +1,8 @@
+# Extra packages for re-running NEW_intrusion_model.ipynb (not needed for the web app).
+-r requirements.txt
+jupyter
+matplotlib
+seaborn
+statsmodels
+# Optional - NVIDIA GPU for faster SVM prediction in the notebook (it falls back to the CPU without it):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124

@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-11-01T11:42:49+00:00",
+  "source_notebook": "NEW ML/NEW intrusion model .ipynb (Step 7.5, chosen in Step 9.5)",
+  "model": "Rare-preserving bagged RBF-SVM ensemble (10 members, majority vote)",
+  "file": "svm_5class_bagged_ensemble.pkl",
+  "size_bytes": 6961538,
+  "sha256": "f0c2f16de3afd2ed3f0219968224f6170c82ea6cfaef9cd94554bb10f2e668a6",
+  "loader_module": "nids_final_model.py (defines RareKeepingBaggedSVM and add_derived_features)",
+  "classes": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "member_svm": {
+    "kernel": "rbf",
+    "C": 3,
+    "gamma": 0.03,
+    "class_weight": null
+  },
+  "members": 10,
+  "support_vectors_total": 7567,
+  "training_data": "training part of KDDTrain+ (80%, stratified, seed 42): 100,778 rows; each member = all R2L/U2R rows + a different 1/10 slice of Normal/DoS/Probe",
+  "preprocessing": "inside each member: log1p + StandardScaler on numeric inputs, one-hot on protocol_type/service/flag",
+  "input": "DataFrame with the 41 raw NSL-KDD columns (raw_columns); derived features are added by the loader",
+  "metrics": {
+    "validation_accuracy": 0.99583,
+    "validation_macro_f1": 0.9415,
+    "kddtest_accuracy": 0.76198,
+    "kddtest_macro_f1": 0.58138
+  },
+  "versions": {
+    "python": "3.10.11",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "torch (GPU prediction in notebook only)": "2.6.0+cu124"
+  }
+}

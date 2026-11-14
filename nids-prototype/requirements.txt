@@ -1,0 +1,7 @@
+# Same versions the model was trained and pickled with (see artifacts/svm_5class_bagged_ensemble.json)
+flask>=3.0
+scikit-learn==1.7.2
+numpy==2.2.6
+pandas==2.3.3
+# optional: GPU prediction (CUDA build), falls back to CPU without it
+# torch==2.6.0
